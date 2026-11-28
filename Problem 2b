@@ -1,0 +1,41 @@
+scores = []
+
+try:
+    with open("scores.txt", "r") as file:
+        for line in file:
+            fields = line.strip().split(",")
+
+            name = fields[0]
+
+            try:
+                score = int(fields[1])
+                scores.append([name, score])
+            except ValueError:
+                continue
+
+    for contestant in scores:
+        if contestant[0] == "Karim":
+            print(contestant[1])
+
+    print(len(scores))
+
+    updated_scores = []
+
+    for contestant in scores:
+        if contestant[0] == "Maya":
+            contestant[1] = 88
+
+        if contestant[0] != "Nour":
+            updated_scores.append(contestant)
+
+    with open("scores.txt", "w") as file:
+        for contestant in updated_scores:
+            file.write(f"{contestant[0]},{contestant[1]}\n")
+
+    with open("pass.txt", "w") as file:
+        for contestant in updated_scores:
+            if contestant[1] >= 60:
+                file.write(contestant[0] + "\n")
+
+except FileNotFoundError:
+    print("File not found.")
